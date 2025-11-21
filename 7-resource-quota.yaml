@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: notes-quota
+  namespace: notes-app
+spec:
+  hard:
+    # Limite le nombre de pods
+    pods: "10"
+    # Limite les ressources CPU
+    requests.cpu: "2"
+    limits.cpu: "4"
+    # Limite les ressources mémoire
+    requests.memory: 2Gi
+    limits.memory: 4Gi
+    # Limite le nombre de services
+    services: "5"
+    # Limite le nombre de ConfigMaps
+    configmaps: "5"
+    # Limite le nombre de Secrets
+    secrets: "5"
